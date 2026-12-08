@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch and log</title>
+</head>
+<body>
+    <H1>A JOKE</H1>
+    <h3 id="jokeoutput"></h3>
+    <script>
+        let joke={
+            fetchjoke:function(joke){
+            fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart&amp;safe-mode'+ joke)
+            .then((jokes)=>{
+                return (jokes.json());
+            })
+            .then((data)=>console.log(data))
+        }}
+        joke.fetchjoke('joke');
+    </script>
+</body>
+</html>
